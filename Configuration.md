@@ -1,32 +1,17 @@
+対応バージョン: 1.10.2-1 ~
+##### 古いバージョンをお使いの方へ
 
-##### このModのコンフィグで設定可能な項目は以下の通りです
-  - [ログ出力許可](#alo)
-  - [修理条件](#rc)
-  - [エンチャントの保持](#ke)
-
+  - 過去のバージョンに対応するページは[こちら](./Configuration/_history)から参照できます
 
 --------
 
-#### <a name="alo"> ログ出力許可 / Allow log output
-  - アイテムの情報をログファイルに出力する機能の有効/無効を指定する
-  - コンフィグファイル上の名前は `allow_log_output`
-  - `false` / `true` のどちらかを指定可能で､それぞれ `無効` / `有効` を意味する｡ [ 初期値は `false` ]
-  - 出力される情報はカンマ区切りで `アイテム名称, クラス名, 親クラス名, リソースロケーション` となる
-  - ヘッダとして `Item Name,Class Name,SuperClass Name,Resource Location` という文字列が出力されるので、これを目安にログを検索するとよいかもしれません
+##### このModのコンフィグで設定可能な項目は以下の通りです
+  - [修理条件](#rc)
+  - [エンチャントの保持](#ke)
+  - [修復可能リストのファイルパス](#rlfp)
+  - [修復不可能リストのファイルパス](#ulfp)
+  - [追加精錬時間のベース値](#ecb)
 
-```
-# 実際に出力されたログの一部
-[moj_fsmith/moj_fsmith]: ****************************************************************
-[moj_fsmith/moj_fsmith]: Item Name,Class Name,SuperClass Name,Resource Location
-[moj_fsmith/moj_fsmith]: Clock,net.minecraft.item.ItemClock,net.minecraft.item.Item,minecraft:clock
-[moj_fsmith/moj_fsmith]: Leather Boots,net.minecraft.item.ItemArmor,net.minecraft.item.Item,minecraft:leather_boots
-[moj_fsmith/moj_fsmith]: Iron Horse Armor,net.minecraft.item.Item,net.minecraftforge.fml.common.registry.IForgeRegistryEntry$Impl,minecraft:iron_horse_armor
-[moj_fsmith/moj_fsmith]: Pumpkin Seeds,net.minecraft.item.ItemSeeds,net.minecraft.item.Item,minecraft:pumpkin_seeds
-[moj_fsmith/moj_fsmith]: Shears,net.minecraft.item.ItemShears,net.minecraft.item.Item,minecraft:shears
-[moj_fsmith/moj_fsmith]: Birch Door,net.minecraft.item.ItemDoor,net.minecraft.item.Item,minecraft:birch_door
-[moj_fsmith/moj_fsmith]: Nether Brick,net.minecraft.item.Item,net.minecraftforge.fml.common.registry.IForgeRegistryEntry$Impl,minecraft:netherbrick
-[moj_fsmith/moj_fsmith]: Nether Quartz,net.minecraft.item.Item,net.minecraftforge.fml.common.registry.IForgeRegistryEntry$Impl,minecraft:quartz
-```
 --------
 
 #### <a name="rc"> 修理条件 / Repair condition
@@ -44,5 +29,32 @@
   - アイテムのエンチャントを保持したまま修理する機能の有効/無効を指定する
   - コンフィグファイル上の名前は `keep_enchantment`
   - `false` / `true` のどちらかを指定可能で､それぞれ `無効` / `有効` を意味する｡ [ 初期値は `true` ]
+
+--------
+
+#### <a name="rlfp"> 修復可能リストのファイルパス / Filepath of repairable conditions
+  - [修復可能リスト](Conditions#rl)のファイルパスを指定する
+  - コンフィグファイル上の名前は `repairable_filepath`
+  - 相対パスか絶対パスのどちらかを指定可能
+    - 相対パスの場合､基準はコンフィグディレクトリとなる
+  - 初期値は `user/repairable.txt`
+
+--------
+
+#### <a name="ulfp"> 修復不可能リストのファイルパス / Filepath of unrepairable conditions
+  - [修復不可能リスト](Conditions#ul)のファイルパスを指定する
+  - コンフィグファイル上の名前は `blacklist_filepath`
+  - 相対パスか絶対パスのどちらかを指定可能
+    - 相対パスの場合､基準はコンフィグディレクトリとなる
+  - 初期値は `user/blacklist.txt`
+
+--------
+
+#### <a name="ecb"> 追加精錬時間のベース値 / Base of extra cook time
+  - ツールの耐久値に応じて精錬時間を長くする機能で参照されるベースの数値
+  - コンフィグファイル上の名前は `extra_cook_time`
+  - 浮動小数点数の指定が可能で `0` 以下の数で機能が無効となる｡ [ 初期値は `0` ]
+  - 精錬時間の算出方法は `( ベース値 * ( ツールの最大耐久値 / ダイヤツールの最大耐久値 ) ) + 200`
+    - 上記計算式の `200` はバニラの精錬時間でアイテム一つ分｡ [ `200 * 8` = `1600` で石炭一つ分 ]
 
 --------
